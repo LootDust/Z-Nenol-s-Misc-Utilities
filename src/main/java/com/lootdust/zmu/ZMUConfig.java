@@ -1,0 +1,72 @@
+package com.lootdust.zmu;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+public class ZMUConfig {
+    public static class CLIENT {
+        private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+        public static final ModConfigSpec SPEC;
+
+        // Mixins
+        public static final ModConfigSpec.BooleanValue MIXIN_HEXCASTING_XPLAT;
+        public static final boolean MIXIN_HEXCASTING_XPLAT_DEFAULT = false;
+
+        static {
+            BUILDER.comment("Mixin configs. Restarting game needed to apply. Taking effects only target mod exists.");
+            BUILDER.push("mixin");
+            BUILDER.push("compat");
+            BUILDER.push("hexcasting");
+
+            MIXIN_HEXCASTING_XPLAT = BUILDER
+                    .comment("Enable Hexcasting.IClientXplatAbstractions$find() fix.")
+                    .define("hexcasting_xplat", MIXIN_HEXCASTING_XPLAT_DEFAULT);
+
+            BUILDER.pop();
+            BUILDER.pop();
+            BUILDER.pop();
+
+            SPEC = BUILDER.build();
+        }
+    }
+
+    public static class COMMON {
+        private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+        public static final ModConfigSpec SPEC;
+
+        // Mixins
+        public static final ModConfigSpec.BooleanValue MIXIN_PAUCAL_CONTRI;
+        public static final boolean MIXIN_PAUCAL_CONTRI_DEFAULT = false;
+        public static final ModConfigSpec.BooleanValue MIXIN_DISCARD_BROKEN_PACK;
+        public static final boolean MIXIN_DISCARD_BROKEN_PACK_DEFAULT = true;
+        public static final ModConfigSpec.BooleanValue MIXIN_SILENCE_INVALID_RESOURCE_NAME_LOGS;
+        public static final boolean MIXIN_SILENCE_INVALID_RESOURCE_NAME_LOGS_DEFAULT = false;
+
+        static {
+            BUILDER.comment("Mixin configs. Restarting game needed to apply. Taking effects only target mod exists.");
+            BUILDER.push("mixin");
+            BUILDER.push("compat");
+            BUILDER.push("paucal");
+
+            MIXIN_PAUCAL_CONTRI = BUILDER
+                    .comment("Disable Paucal contributors check.")
+                    .define("paucal_contri", MIXIN_PAUCAL_CONTRI_DEFAULT);
+
+            BUILDER.pop();
+            BUILDER.pop();
+            BUILDER.push("vanilla");
+
+            MIXIN_DISCARD_BROKEN_PACK = BUILDER
+                    .comment("Enable broken mod resource pack discarding.")
+                    .define("discard_broken_pack", MIXIN_DISCARD_BROKEN_PACK_DEFAULT);
+
+            MIXIN_SILENCE_INVALID_RESOURCE_NAME_LOGS = BUILDER
+                    .comment("Silence vanilla errors and warnings for invalid resource paths and namespaces. The entries are still ignored.")
+                    .define("silence_invalid_resource_name_logs", MIXIN_SILENCE_INVALID_RESOURCE_NAME_LOGS_DEFAULT);
+
+            BUILDER.pop();
+            BUILDER.pop();
+
+            SPEC = BUILDER.build();
+        }
+    }
+}

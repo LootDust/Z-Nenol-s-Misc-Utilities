@@ -1,0 +1,21 @@
+{
+    "required": true,
+    "package": "com.lootdust.zmu.mixin",
+    "plugin": "com.lootdust.zmu.mixin.ZMUMixinConfigPlugin",
+    "mixins": [
+        "compat.paucal.PaucalContributorsManifestMixin",
+        "vanilla.VanillaAbstractPackResourcesMixin",
+        "vanilla.VanillaPathPackResourcesMixin",
+        "vanilla.VanillaPackMixin",
+        "neoforge.NeoResourcePackLoaderMixin"
+    ],
+    "client": [
+        "compat.hexcasting.HexcastingIClientXplatAbstractionsMixin"
+    ],
+    "server": [
+    ],
+    "compatibilityLevel": "JAVA_21",
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
