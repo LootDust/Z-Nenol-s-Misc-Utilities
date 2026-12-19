@@ -10,7 +10,8 @@
         "neoforge.NeoResourcePackLoaderMixin"
     ],
     "client": [
-        "compat.hexcasting.HexcastingIClientXplatAbstractionsMixin"
+        "compat.hexcasting.HexcastingIClientXplatAbstractionsMixin",
+        "compat.hexcasting.HexcastingHexEMIPluginMixin"
     ],
     "server": [
     ],

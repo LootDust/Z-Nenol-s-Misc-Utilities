@@ -30,6 +30,7 @@ public class ZMUMixinConfigPlugin implements IMixinConfigPlugin {
             () -> getModLoaded("hexcasting")
     );
     private boolean hexcasting_xplat;
+    private boolean hexcasting_emi_plugin;
 
     private boolean discard_broken_pack;
     private boolean silence_invalid_resource_name_logs;
@@ -38,6 +39,7 @@ public class ZMUMixinConfigPlugin implements IMixinConfigPlugin {
     public void onLoad(String mixinPackage) {
         // Client
         this.hexcasting_xplat = readBoolean(ModConfig.Type.CLIENT, "mixin.compat.hexcasting.hexcasting_xplat", MIXIN_HEXCASTING_XPLAT_DEFAULT);
+        this.hexcasting_emi_plugin = readBoolean(ModConfig.Type.CLIENT, "mixin.compat.hexcasting.hexcasting_emi_recipe_id", MIXIN_HEXCASTING_EMI_PLUGIN_DEFAULT);
 
         // Common
         this.paucal_contri = readBoolean(ModConfig.Type.COMMON, "mixin.compat.paucal.paucal_contri", MIXIN_PAUCAL_CONTRI_DEFAULT);
@@ -56,6 +58,7 @@ public class ZMUMixinConfigPlugin implements IMixinConfigPlugin {
         return switch (mixinClassName) {
             case "com.lootdust.zmu.mixin.compat.paucal.PaucalContributorsManifestMixin" -> isPaucalLoaded.get() && paucal_contri;
             case "com.lootdust.zmu.mixin.compat.hexcasting.HexcastingIClientXplatAbstractionsMixin" -> isHexcastingLoaded.get() && hexcasting_xplat;
+            case "com.lootdust.zmu.mixin.compat.hexcasting.HexcastingHexEMIPluginMixin" -> isHexcastingLoaded.get() && hexcasting_emi_plugin;
             case "com.lootdust.zmu.mixin.vanilla.VanillaAbstractPackResourcesMixin",
                  "com.lootdust.zmu.mixin.vanilla.VanillaPackMixin",
                  "com.lootdust.zmu.mixin.neoforge.NeoResourcePackLoaderMixin" -> discard_broken_pack;

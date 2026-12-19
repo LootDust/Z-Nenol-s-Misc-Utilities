@@ -10,6 +10,8 @@ public class ZMUConfig {
         // Mixins
         public static final ModConfigSpec.BooleanValue MIXIN_HEXCASTING_XPLAT;
         public static final boolean MIXIN_HEXCASTING_XPLAT_DEFAULT = false;
+        public static final ModConfigSpec.BooleanValue MIXIN_HEXCASTING_EMI_PLUGIN;
+        public static final boolean MIXIN_HEXCASTING_EMI_PLUGIN_DEFAULT = true;
 
         static {
             BUILDER.comment("Mixin configs. Restarting game needed to apply. Taking effects only target mod exists.");
@@ -20,6 +22,9 @@ public class ZMUConfig {
             MIXIN_HEXCASTING_XPLAT = BUILDER
                     .comment("Enable Hexcasting.IClientXplatAbstractions$find() fix.")
                     .define("hexcasting_xplat", MIXIN_HEXCASTING_XPLAT_DEFAULT);
+            MIXIN_HEXCASTING_EMI_PLUGIN = BUILDER
+                    .comment("Use the stable non-localized EMI id instead of the localized ingredient name when Hexcasting builds brainsweep recipe ids. Fixes ResourceLocation crashes in non-English languages.")
+                    .define("hexcasting_emi_plugin", MIXIN_HEXCASTING_EMI_PLUGIN_DEFAULT);
 
             BUILDER.pop();
             BUILDER.pop();
