@@ -56,8 +56,12 @@ public class ZMUConfig {
         public static final boolean MIXIN_SILENCE_INVALID_RESOURCE_NAME_LOGS_DEFAULT = false;
         public static final ModConfigSpec.BooleanValue MIXIN_LAVA_SEA_LEVEL;
         public static final boolean MIXIN_LAVA_SEA_LEVEL_DEFAULT = true;
+        public static final ModConfigSpec.BooleanValue MIXIN_CHUNK_STATUS_TIMING;
+        public static final boolean MIXIN_CHUNK_STATUS_TIMING_DEFAULT = false;
         public static final ModConfigSpec.BooleanValue WORLDGEN_ROCK_BAND;
         public static final boolean WORLDGEN_ROCK_BAND_DEFAULT = true;
+        public static final ModConfigSpec.BooleanValue DEBUG_WORLDGEN_TIMING;
+        public static final boolean DEBUG_WORLDGEN_TIMING_DEFAULT = false;
 
         static {
             BUILDER.comment("Mixin configs. Restarting game needed to apply. Taking effects only target mod exists.");
@@ -83,6 +87,9 @@ public class ZMUConfig {
             MIXIN_LAVA_SEA_LEVEL = BUILDER
                     .comment("Allow the optional 'lava_sea_level' field in worldgen/noise_settings JSON. It lowers the lava fluid level of the noise chunk generator (vanilla hard-codes -54).")
                     .define("lava_sea_level", MIXIN_LAVA_SEA_LEVEL_DEFAULT);
+            MIXIN_CHUNK_STATUS_TIMING = BUILDER
+                    .comment("L2 profiler mixin: time each ChunkStatus stage by wrapping ChunkStep.apply (VanillaChunkStepMixin). Also requires debug.worldgen_timing = true at runtime. Restart required.")
+                    .define("chunk_status_timing", MIXIN_CHUNK_STATUS_TIMING_DEFAULT);
 
             BUILDER.pop();
             BUILDER.pop();
@@ -91,6 +98,12 @@ public class ZMUConfig {
             WORLDGEN_ROCK_BAND = BUILDER
                     .comment("Enable the zmu:rock_band carver type. It only runs when a datapack defines a configured_carver of that type and adds it to biomes (neoforge:add_carvers).")
                     .define("rock_band", WORLDGEN_ROCK_BAND_DEFAULT);
+            BUILDER.pop();
+
+            BUILDER.push("debug");
+            DEBUG_WORLDGEN_TIMING = BUILDER
+                    .comment("L1 worldgen profiler: time every zmu:rock_band carve call per configured carver id and shape. View with /zmu profiler report, clear with /zmu profiler reset. Restart required.")
+                    .define("worldgen_timing", DEBUG_WORLDGEN_TIMING_DEFAULT);
             BUILDER.pop();
 
             SPEC = BUILDER.build();

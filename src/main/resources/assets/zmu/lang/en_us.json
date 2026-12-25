@@ -24,6 +24,8 @@
 
   "zmu.configuration.mixin.vanilla.lava_sea_level": "Enable lava_sea_level field",
   "zmu.configuration.mixin.vanilla.lava_sea_level.tooltip": "Allow the optional lava_sea_level integer in worldgen/noise_settings JSON. Vanilla hard-codes -54; when absent the level is -54. Restart required.",
+  "zmu.configuration.mixin.vanilla.chunk_status_timing": "L2 profiler: time chunk-status stages",
+  "zmu.configuration.mixin.vanilla.chunk_status_timing.tooltip": "Apply the VanillaChunkStepMixin that times every ChunkStatus stage (biomes, noise, surface, carvers, features, light, ...). Also requires debug.worldgen_timing = true at runtime. Restart required.",
 
   "zmu.configuration.mixin.compat.hexcasting.hexcasting_xplat": "Force Hex Casting Forge client platform",
   "zmu.configuration.mixin.compat.hexcasting.hexcasting_xplat.tooltip": "Force Hex Casting's IClientXplatAbstractions.find() to return ForgeClientXplatImpl. Only applies when Hex Casting is installed. Restart required.",
@@ -36,5 +38,9 @@
 
   "zmu.configuration.worldgen": "World Generation",
   "zmu.configuration.worldgen.rock_band": "Enable zmu:rock_band carver",
-  "zmu.configuration.worldgen.rock_band.tooltip": "Enable the zmu:rock_band carver type. It only runs when a datapack defines a configured_carver of that type and adds it to biomes (neoforge:add_carvers). Restart required."
+  "zmu.configuration.worldgen.rock_band.tooltip": "Enable the zmu:rock_band carver type. It only runs when a datapack defines a configured_carver of that type and adds it to biomes (neoforge:add_carvers). Restart required.",
+
+  "zmu.configuration.debug": "Debug",
+  "zmu.configuration.debug.worldgen_timing": "Enable L1 worldgen timing",
+  "zmu.configuration.debug.worldgen_timing.tooltip": "Time every zmu:rock_band carve call and aggregate by configured carver id and shape. Use /zmu profiler report to view, /zmu profiler reset to clear. Has a small overhead; restart required."
 }

@@ -24,6 +24,8 @@
 
   "zmu.configuration.mixin.vanilla.lava_sea_level": "启用 lava_sea_level 字段",
   "zmu.configuration.mixin.vanilla.lava_sea_level.tooltip": "允许 worldgen/noise_settings JSON 使用可选整数 lava_sea_level。原版写死 -54；省略该字段时仍为 -54。需重启游戏。",
+  "zmu.configuration.mixin.vanilla.chunk_status_timing": "L2 计时：记录区块生成阶段耗时",
+  "zmu.configuration.mixin.vanilla.chunk_status_timing.tooltip": "应用 VanillaChunkStepMixin，记录每个 ChunkStatus 阶段（biomes、noise、surface、carvers、features、light…）的耗时。运行时还需 debug.worldgen_timing = true。需重启游戏。",
 
   "zmu.configuration.mixin.compat.hexcasting.hexcasting_xplat": "强制 Hex Casting 使用 Forge 客户端平台",
   "zmu.configuration.mixin.compat.hexcasting.hexcasting_xplat.tooltip": "强制 Hex Casting 的 IClientXplatAbstractions.find() 返回 ForgeClientXplatImpl。仅在安装 Hex Casting 时生效，需重启游戏。",
@@ -36,5 +38,9 @@
 
   "zmu.configuration.worldgen": "世界生成",
   "zmu.configuration.worldgen.rock_band": "启用 zmu:rock_band 雕刻器",
-  "zmu.configuration.worldgen.rock_band.tooltip": "启用 zmu:rock_band 雕刻器类型。只有数据包定义了该类型的 configured_carver 并用 neoforge:add_carvers 挂到群系时才会运行。需重启游戏。"
+  "zmu.configuration.worldgen.rock_band.tooltip": "启用 zmu:rock_band 雕刻器类型。只有数据包定义了该类型的 configured_carver 并用 neoforge:add_carvers 挂到群系时才会运行。需重启游戏。",
+
+  "zmu.configuration.debug": "调试",
+  "zmu.configuration.debug.worldgen_timing": "启用 L1 世界生成计时",
+  "zmu.configuration.debug.worldgen_timing.tooltip": "统计每次 zmu:rock_band 雕刻调用的耗时，按 configured carver id 与形状聚合。用 /zmu profiler report 查看，/zmu profiler reset 清空。有少量开销；需重启游戏。"
 }

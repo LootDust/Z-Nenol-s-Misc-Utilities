@@ -94,9 +94,25 @@ carving air. ZMU adds no carver to any biome by itself; everything is data-drive
      replacement state; no match leaves the block untouched.
    - `noise`: `NormalNoise` parameters (`firstOctave`, `amplitudes`); `xz_scale` / `y_scale` /
      `seed` tune the sampling.
-   - `shape`: `blob` (noise > `threshold`, cheese-like bodies) or `sheet`
-     (|noise| < `threshold`, thin 3D bands; `threshold` is the half thickness).
+   - `shape`: `blob` (noise > `threshold`, cheese-like bodies), `sheet` (|noise| < `threshold`,
+     thin 3D bands; `threshold` is the half thickness) or **`vein`** (|noise| < `threshold` AND
+     |noise2| < `threshold`: the intersection of two independent sheet fields → a network of
+     thickened 3D curves). The second field (`noise2()`) uses the same `noise` parameters and the
+     optional `seed2`, or `seed ^ 0x9E3779B97F4A7C15L` when absent. The first field is sampled on
+     the whole lattice; the second field and the mask are sampled **lazily** (v0.33): only a cell
+     whose first-field corner range can straddle (-threshold, threshold) asks for its 8 second-field
+     corners, and only a cell that also passes the second field asks for the mask corners. Values
+     are memoized per chunk/thread and use exactly the same coordinates/scaling as an eager lattice,
+     so results are unchanged. A cell is pruned when a corner range cannot straddle
+     (-threshold, threshold). Optional `mask_noise` (another `NoiseParameters`), `mask_threshold`
+     and `mask_seed` add a rarity mask: `vein` additionally requires `mask(noise) > mask_threshold`
+     (typically a low-frequency noise; cell-pruned by the max corner value).
    - `sample_step` (must divide 16, default 4), `min_y`, `max_y`: sampling lattice and vertical range.
+   - `biomes` (optional): biome HolderSet — a biome id, a list of ids, or a `#tag`. When present the
+     carver only applies to blocks whose biome is in the set. The noise lattice is always sampled
+     with real values; with `sample_step: 4` and a `min_y` that is a multiple of 4, whole lattice
+     cells are skipped using an in-chunk quart biome lookup, and every written block gets an exact
+     in-chunk biome check. Data packs use it for biome-specific rock bands.
 2. Attach it to biomes with a `neoforge:add_carvers` biome modifier
    (`biomes`, `carvers`, `step: "air"`).
 3. If the same data pack may be loaded without ZMU, guard both the configured carver and the biome
@@ -113,7 +129,9 @@ The carver runs in the CARVERS stage — after surface rules, before features �
 `chunk.setBlockState(pos, state, false)`. It samples the noise on a coarse lattice, skips cells
 whose corners cannot contain a body, then trilinearly interpolates only inside the remaining
 cells. The noise field is global, so every chunk processes only itself (the other 288 candidates
-of the vanilla neighbour loop are skipped). Config switch: `worldgen.rock_band` — read once lazily from
+of the vanilla neighbour loop are skipped). The lattice cache is per worldgen thread and per
+chunk, keyed by the real noise parameters + seed + grid, so carvers that happen to use the same
+field pay the sampling once (v0.32). Config switch: `worldgen.rock_band` — read once lazily from
 `zmu-common.toml` with NightConfig (same approach as the mixin config plugin), so restart to apply.
 
 ### Broken mod resource packs
@@ -184,7 +202,33 @@ load time to decide whether a Mixin should be applied; the switches only matter 
 | `mixin.vanilla.discard_broken_pack` | `true` | Discard broken mod resource packs; also includes the NeoForge broken-resources translation-key fix. |
 | `mixin.vanilla.silence_invalid_resource_name_logs` | `false` | Silence invalid resource path / namespace log lines (entries are still ignored). |
 | `mixin.vanilla.lava_sea_level` | `true` | Enable the optional `lava_sea_level` field in noise settings. |
+| `mixin.vanilla.chunk_status_timing` | `false` | L2 profiler mixin (`VanillaChunkStepMixin`): time every ChunkStatus stage. Restart required. |
 | `worldgen.rock_band` | `true` | Enable the `zmu:rock_band` carver type (only runs if a datapack defines and attaches one). |
+| `debug.worldgen_timing` | `false` | L1 profiler: time every `zmu:rock_band` carve call per configured-carver id and shape. See below. |
+
+### L1 worldgen timing
+
+Set `debug.worldgen_timing = true` in `zmu-common.toml` and restart. Every `RockBandCarver.carve`
+call is timed with `System.nanoTime()` and aggregated by configured-carver id (for example
+`tlhworld:rock_band_ore_iron_minecraft_granite_comp`) and shape (`vein`/`blob`). This measures
+active carve time only (not queue/neighbour wait).
+
+- `/zmu profiler report` — total calls/time plus the top 30 ids (calls, total ms, avg ms, max ms)
+- `/zmu profiler reset` — clear the in-memory table
+
+Stats are in-memory only (reset on restart). The overhead when enabled is one nanoTime pair + a few
+LongAdder updates per carve call; when disabled the old path is used after one boolean check.
+
+### L2 chunk-status timing
+
+Set both `mixin.vanilla.chunk_status_timing = true` (startup switch for `VanillaChunkStepMixin`, a mixin on
+`ChunkStep.apply`) and `debug.worldgen_timing = true` (runtime switch), then restart. Each chunk stage
+(biomes / noise / surface / carvers / features / initialize_light / light / spawn / full ...) is timed
+until its task future completes. For async stages such as NOISE this includes executor queue wait.
+
+`/zmu profiler report` prints, below the L1 table: completed chunk count, avg / median / p95 / p99 of the
+summed stage time per chunk, and each stage's total / avg. `/zmu profiler reset` clears it too.
+Stats are in-memory only; in-progress chunk records are keyed by ChunkPos until the `full` stage.
 
 ### `zmu-client.toml`
 

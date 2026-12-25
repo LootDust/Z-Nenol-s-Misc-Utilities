@@ -40,6 +40,7 @@ public class ZMUMixinConfigPlugin implements IMixinConfigPlugin {
     private boolean discard_broken_pack;
     private boolean silence_invalid_resource_name_logs;
     private boolean lava_sea_level;
+    private boolean chunk_status_timing;
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -55,6 +56,8 @@ public class ZMUMixinConfigPlugin implements IMixinConfigPlugin {
                 "mixin.vanilla.silence_invalid_resource_name_logs", MIXIN_SILENCE_INVALID_RESOURCE_NAME_LOGS_DEFAULT);
         this.lava_sea_level = readBoolean(ModConfig.Type.COMMON,
                 "mixin.vanilla.lava_sea_level", MIXIN_LAVA_SEA_LEVEL_DEFAULT);
+        this.chunk_status_timing = readBoolean(ModConfig.Type.COMMON,
+                "mixin.vanilla.chunk_status_timing", MIXIN_CHUNK_STATUS_TIMING_DEFAULT);
     }
 
     @Override
@@ -76,6 +79,7 @@ public class ZMUMixinConfigPlugin implements IMixinConfigPlugin {
             case "com.lootdust.zmu.mixin.vanilla.VanillaPathPackResourcesMixin" -> silence_invalid_resource_name_logs;
             case "com.lootdust.zmu.mixin.vanilla.NoiseGeneratorSettingsMixin",
                  "com.lootdust.zmu.mixin.vanilla.NoiseBasedChunkGeneratorMixin" -> lava_sea_level;
+            case "com.lootdust.zmu.mixin.vanilla.VanillaChunkStepMixin" -> chunk_status_timing;
             default -> true;
         };
     }

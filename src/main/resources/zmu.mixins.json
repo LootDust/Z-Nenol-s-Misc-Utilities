@@ -9,6 +9,7 @@
         "vanilla.VanillaPackMixin",
         "vanilla.VanillaNoiseGeneratorSettingsMixin",
         "vanilla.VanillaNoiseBasedChunkGeneratorMixin",
+        "vanilla.VanillaChunkStepMixin",
         "neoforge.NeoResourcePackLoaderMixin"
     ],
     "client": [

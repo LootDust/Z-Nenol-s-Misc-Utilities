@@ -31,6 +31,8 @@ public final class ZMUWorldgen {
     // file on every call. Changing the value therefore requires a restart (as documented in the tooltip).
     private static final Supplier<Boolean> ROCK_BAND_ENABLED = Suppliers.memoize(() ->
             readCommonBoolean("worldgen.rock_band", ZMUConfig.COMMON.WORLDGEN_ROCK_BAND_DEFAULT));
+    private static final Supplier<Boolean> DEBUG_WORLDGEN_TIMING_ENABLED = Suppliers.memoize(() ->
+            readCommonBoolean("debug.worldgen_timing", ZMUConfig.COMMON.DEBUG_WORLDGEN_TIMING_DEFAULT));
 
     private ZMUWorldgen() {
     }
@@ -46,6 +48,11 @@ public final class ZMUWorldgen {
      */
     public static boolean rockBandEnabled() {
         return ROCK_BAND_ENABLED.get();
+    }
+
+    /** L1 profiler config switch: debug.worldgen_timing in zmu-common.toml. */
+    public static boolean debugTimingEnabled() {
+        return DEBUG_WORLDGEN_TIMING_ENABLED.get();
     }
 
     private static boolean readCommonBoolean(String key, boolean defaultValue) {

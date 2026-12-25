@@ -73,8 +73,9 @@ ZMU 把这个水位变成数据驱动：任意 `worldgen/noise_settings` 条目�
 
    - `targets`：原版 `RuleTest` + `BlockState` 列表，和矿石地物同一套 codec。`predicate_type` 可选 `tag_match`、`block_match`、`blockstate_match`、`always_true`、`random_block_match`、`random_blockstate_match`。按顺序取第一个匹配当前方块的项作为替换结果；都不匹配就不动这个方块。
    - `noise`：`NormalNoise` 参数（`firstOctave`、`amplitudes`）；`xz_scale` / `y_scale` / `seed` 调整采样。
-   - `shape`：`blob`（noise > `threshold`，奶酪状块体）或 `sheet`（|noise| < `threshold`，薄的 3D 条带，`threshold` 即半厚度）。
+   - `shape`：`blob`（noise > `threshold`，奶酪状块体）、`sheet`（|noise| < `threshold`，薄的 3D 条带，`threshold` 即半厚度）或 **`vein`**（|noise| < `threshold` 且 |noise2| < `threshold`：两个独立 sheet 场相交 → 加厚的 3D 曲线管网）。第二场（`noise2()`）用同一份 `noise` 参数 + 可选 `seed2`（缺省 `seed ^ 0x9E3779B97F4A7C15L`）。第一场在整张格点上采样；第二场与 mask 场是**按需（懒）采样**（v0.33）：只有第一场角点范围能跨过 (-threshold, threshold) 的格胞才取它的 8 个第二场角点，两场都过的格胞才取 mask 角点；取过的角点按区块/线程记忆，坐标与缩放公式和预采样完全一致 → 结果不变。某场角点范围不可能穿过 (-threshold, threshold) 时剪掉格胞。可选 `mask_noise`（另一组 `NoiseParameters`）、`mask_threshold`、`mask_seed` 增加稀有度遮罩：`vein` 还要求 `mask(noise) > mask_threshold`（通常用低频噪声；用角点最大值剪枝）。
    - `sample_step`（必须是 16 的约数，默认 4）、`min_y`、`max_y`：采样格点步长与竖直范围。
+   - `biomes`（可选）：生物群系 HolderSet——单个 id、id 列表或 `#标签`。存在时只对所在群系在集合内的方块生效。格点始终采样真实噪声；当 `sample_step: 4` 且 `min_y` 是 4 的倍数时，用**区块内** quart 坐标按格胞粗剪枝，写入前再对每个方块做精确的区块内群系检查。数据包用它做"按群系出现"的岩带。
 2. 用 `neoforge:add_carvers` 生物群系修饰器挂到群系上（字段 `biomes`、`carvers`、`step: "air"`）。
 3. 如果同一个数据包可能在不装 ZMU 时加载，给 configured carver 与生物群系修饰器的 JSON 根节点都加条件：
 
@@ -84,7 +85,7 @@ ZMU 把这个水位变成数据驱动：任意 `worldgen/noise_settings` 条目�
 
    NeoForge 1.21.1 对数据包注册表条目（`worldgen/configured_carver`、`neoforge/biome_modifier` 等）同样应用条件；ZMU 不存在时条目会被跳过。
 
-雕刻器运行在 CARVERS 阶段——表层规则之后、地物之前——用 `chunk.setBlockState(pos, state, false)` 写方块。它在粗格点上采样噪声，先跳过四角不可能成体的格胞，只对剩余格胞做三线性插值。噪声场是全局的，所以每个区块只处理自己（原版邻域循环里另外 288 个候选会直接跳过）。配置开关：`worldgen.rock_band`，改动需重启游戏。
+雕刻器运行在 CARVERS 阶段——表层规则之后、地物之前——用 `chunk.setBlockState(pos, state, false)` 写方块。它在粗格点上采样噪声，先跳过四角不可能成体的格胞，只对剩余格胞做三线性插值。噪声场是全局的，所以每个区块只处理自己（原版邻域循环里另外 288 个候选会直接跳过）。格点缓存是**按线程、按区块**的，key = 真实噪声参数 + seed + 格点布局：碰巧用同一场的多个 carver 只付一次采样（v0.32）。配置开关：`worldgen.rock_band`，改动需重启游戏。
 
 ### 损坏的模组资源包
 
