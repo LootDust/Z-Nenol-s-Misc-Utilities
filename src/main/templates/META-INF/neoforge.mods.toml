@@ -89,7 +89,6 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="paucal"
     type="optional"
-    # This version range declares a minimum of the current minecraft version up to but not including the next major version
     versionRange="[${paucal_version},)"
     ordering="NONE"
     side="BOTH"
@@ -97,8 +96,14 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
     modId="hexcasting"
     type="optional"
-    # This version range declares a minimum of the current minecraft version up to but not including the next major version
     versionRange="[${hexcasting_version},)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="remi"
+    type="optional"
+    versionRange="${remi_version_range}"
     ordering="NONE"
     side="CLIENT"
 

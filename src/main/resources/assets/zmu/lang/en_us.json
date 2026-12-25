@@ -1,13 +1,40 @@
 {
-  "itemGroup.examplemod": "Example Mod Tab",
-  "block.examplemod.example_block": "Example Block",
-  "item.examplemod.example_item": "Example Item",
+  "zmu.configuration.title": "Z'Nenol's Misc Utilities",
 
-  "examplemod.configuration.title": "Example Mod Configs",
-  "examplemod.configuration.section.examplemod.common.toml": "Example Mod Configs",
-  "examplemod.configuration.section.examplemod.common.toml.title": "Example Mod Configs",
-  "examplemod.configuration.items": "Item List",
-  "examplemod.configuration.logDirtBlock": "Log Dirt Block",
-  "examplemod.configuration.magicNumberIntroduction": "Magic Number Text",
-  "examplemod.configuration.magicNumber": "Magic Number"
+  "zmu.configuration.section.zmu.common.toml": "Common Config",
+  "zmu.configuration.section.zmu.common.toml.title": "Common Config",
+  "zmu.configuration.section.zmu.client.toml": "Client Config",
+  "zmu.configuration.section.zmu.client.toml.title": "Client Config",
+
+  "zmu.configuration.mixin": "Mixin",
+  "zmu.configuration.mixin.compat": "Compatibility",
+  "zmu.configuration.mixin.compat.paucal": "Paucal",
+  "zmu.configuration.mixin.compat.hexcasting": "Hex Casting",
+  "zmu.configuration.mixin.compat.remi": "REMI",
+  "zmu.configuration.mixin.vanilla": "Vanilla",
+
+  "zmu.configuration.mixin.compat.paucal.paucal_contri": "Disable Paucal contributors check",
+  "zmu.configuration.mixin.compat.paucal.paucal_contri.tooltip": "Make Paucal's ContributorsManifest.fetch return empty maps, skipping the contributor lookup. Only applies when Paucal is installed. Restart required.",
+
+  "zmu.configuration.mixin.vanilla.discard_broken_pack": "Discard broken mod resource packs",
+  "zmu.configuration.mixin.vanilla.discard_broken_pack.tooltip": "Validate mod pack.mcmeta with the deserializer the caller uses and discard the pack if it fails. Also fixes NeoForge 21.1.267's broken-resources warning key. Restart required.",
+
+  "zmu.configuration.mixin.vanilla.silence_invalid_resource_name_logs": "Silence invalid resource name logs",
+  "zmu.configuration.mixin.vanilla.silence_invalid_resource_name_logs.tooltip": "Hide vanilla's ERROR / logAndPauseIfInIde for invalid resource paths and the WARN for invalid namespace directories. Invalid entries are still ignored. Restart required.",
+
+  "zmu.configuration.mixin.vanilla.lava_sea_level": "Enable lava_sea_level field",
+  "zmu.configuration.mixin.vanilla.lava_sea_level.tooltip": "Allow the optional lava_sea_level integer in worldgen/noise_settings JSON. Vanilla hard-codes -54; when absent the level is -54. Restart required.",
+
+  "zmu.configuration.mixin.compat.hexcasting.hexcasting_xplat": "Force Hex Casting Forge client platform",
+  "zmu.configuration.mixin.compat.hexcasting.hexcasting_xplat.tooltip": "Force Hex Casting's IClientXplatAbstractions.find() to return ForgeClientXplatImpl. Only applies when Hex Casting is installed. Restart required.",
+
+  "zmu.configuration.mixin.compat.hexcasting.hexcasting_emi_plugin": "Stable EMI id for Hex Casting brainsweepee",
+  "zmu.configuration.mixin.compat.hexcasting.hexcasting_emi_plugin.tooltip": "Use the stable id from getSomeKindOfReasonableIDForEmi() for the brainsweepee EMI stack instead of the localized name, avoiding ResourceLocation crashes in non-English languages. Only applies when Hex Casting (and EMI) is installed. Restart required.",
+
+  "zmu.configuration.mixin.compat.remi.remi_tag_exclusions": "Honor exclusions in REMI tag stack groups",
+  "zmu.configuration.mixin.compat.remi.remi_tag_exclusions.tooltip": "Make REMI's remi:tag and emixx:tag stack groups honor the exclusions field. Only applies when REMI is installed. Restart required.",
+
+  "zmu.configuration.worldgen": "World Generation",
+  "zmu.configuration.worldgen.rock_band": "Enable zmu:rock_band carver",
+  "zmu.configuration.worldgen.rock_band.tooltip": "Enable the zmu:rock_band carver type. It only runs when a datapack defines a configured_carver of that type and adds it to biomes (neoforge:add_carvers). Restart required."
 }

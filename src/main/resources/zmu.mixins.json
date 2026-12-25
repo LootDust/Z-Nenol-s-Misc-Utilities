@@ -7,11 +7,15 @@
         "vanilla.VanillaAbstractPackResourcesMixin",
         "vanilla.VanillaPathPackResourcesMixin",
         "vanilla.VanillaPackMixin",
+        "vanilla.VanillaNoiseGeneratorSettingsMixin",
+        "vanilla.VanillaNoiseBasedChunkGeneratorMixin",
         "neoforge.NeoResourcePackLoaderMixin"
     ],
     "client": [
         "compat.hexcasting.HexcastingIClientXplatAbstractionsMixin",
-        "compat.hexcasting.HexcastingHexEMIPluginMixin"
+        "compat.hexcasting.HexcastingHexEMIPluginMixin",
+        "compat.remi.REMIStackGroupManagerMixin",
+        "compat.remi.REMIEmiStackGroupAccessor"
     ],
     "server": [
     ],

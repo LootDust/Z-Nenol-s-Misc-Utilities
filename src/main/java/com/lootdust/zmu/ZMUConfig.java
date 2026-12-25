@@ -12,6 +12,8 @@ public class ZMUConfig {
         public static final boolean MIXIN_HEXCASTING_XPLAT_DEFAULT = false;
         public static final ModConfigSpec.BooleanValue MIXIN_HEXCASTING_EMI_PLUGIN;
         public static final boolean MIXIN_HEXCASTING_EMI_PLUGIN_DEFAULT = true;
+        public static final ModConfigSpec.BooleanValue MIXIN_REMI_TAG_EXCLUSIONS;
+        public static final boolean MIXIN_REMI_TAG_EXCLUSIONS_DEFAULT = false;
 
         static {
             BUILDER.comment("Mixin configs. Restarting game needed to apply. Taking effects only target mod exists.");
@@ -25,6 +27,13 @@ public class ZMUConfig {
             MIXIN_HEXCASTING_EMI_PLUGIN = BUILDER
                     .comment("Use the stable non-localized EMI id instead of the localized ingredient name when Hexcasting builds brainsweep recipe ids. Fixes ResourceLocation crashes in non-English languages.")
                     .define("hexcasting_emi_plugin", MIXIN_HEXCASTING_EMI_PLUGIN_DEFAULT);
+
+            BUILDER.pop();
+            BUILDER.push("remi");
+
+            MIXIN_REMI_TAG_EXCLUSIONS = BUILDER
+                    .comment("Allow remi:tag and emixx:tag stack groups to apply the exclusions field.")
+                    .define("remi_tag_exclusions", MIXIN_REMI_TAG_EXCLUSIONS_DEFAULT);
 
             BUILDER.pop();
             BUILDER.pop();
@@ -45,6 +54,10 @@ public class ZMUConfig {
         public static final boolean MIXIN_DISCARD_BROKEN_PACK_DEFAULT = true;
         public static final ModConfigSpec.BooleanValue MIXIN_SILENCE_INVALID_RESOURCE_NAME_LOGS;
         public static final boolean MIXIN_SILENCE_INVALID_RESOURCE_NAME_LOGS_DEFAULT = false;
+        public static final ModConfigSpec.BooleanValue MIXIN_LAVA_SEA_LEVEL;
+        public static final boolean MIXIN_LAVA_SEA_LEVEL_DEFAULT = true;
+        public static final ModConfigSpec.BooleanValue WORLDGEN_ROCK_BAND;
+        public static final boolean WORLDGEN_ROCK_BAND_DEFAULT = true;
 
         static {
             BUILDER.comment("Mixin configs. Restarting game needed to apply. Taking effects only target mod exists.");
@@ -67,8 +80,17 @@ public class ZMUConfig {
             MIXIN_SILENCE_INVALID_RESOURCE_NAME_LOGS = BUILDER
                     .comment("Silence vanilla errors and warnings for invalid resource paths and namespaces. The entries are still ignored.")
                     .define("silence_invalid_resource_name_logs", MIXIN_SILENCE_INVALID_RESOURCE_NAME_LOGS_DEFAULT);
+            MIXIN_LAVA_SEA_LEVEL = BUILDER
+                    .comment("Allow the optional 'lava_sea_level' field in worldgen/noise_settings JSON. It lowers the lava fluid level of the noise chunk generator (vanilla hard-codes -54).")
+                    .define("lava_sea_level", MIXIN_LAVA_SEA_LEVEL_DEFAULT);
 
             BUILDER.pop();
+            BUILDER.pop();
+
+            BUILDER.push("worldgen");
+            WORLDGEN_ROCK_BAND = BUILDER
+                    .comment("Enable the zmu:rock_band carver type. It only runs when a datapack defines a configured_carver of that type and adds it to biomes (neoforge:add_carvers).")
+                    .define("rock_band", WORLDGEN_ROCK_BAND_DEFAULT);
             BUILDER.pop();
 
             SPEC = BUILDER.build();

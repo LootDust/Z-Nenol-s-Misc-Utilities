@@ -33,6 +33,28 @@ repositories {
     flatDir{
         dirs "libs"
     }
+
+    exclusiveContent {
+        forRepository {
+            maven {
+                url "https://cursemaven.com"
+            }
+        }
+        filter {
+            includeGroup "curse.maven"
+        }
+    }
+
+    exclusiveContent {
+        forRepository {
+            maven {
+                url "https://maven.terraformersmc.com/"
+            }
+        }
+        filter {
+            includeGroup "dev.emi"
+        }
+    }
 }
 
 base {
@@ -146,6 +168,10 @@ dependencies {
     // Hexcasting
     compileOnly "at.petrak.paucal:paucal:${paucal_version} 1.21.1-neoforge"
     compileOnly "at.petrak.hexcasting:hexcasting-neoforge:1.21.1-${hexcasting_version}"
+
+    // REMI
+    compileOnly "curse.maven:remi-1411826:${remi_version}"
+    compileOnly "dev.emi:emi-neoforge:${emi_version}"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
@@ -162,6 +188,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_version            : mod_version,
             paucal_version         : paucal_version,
             hexcasting_version     : hexcasting_version,
+            remi_version           : remi_version,
+            remi_version_range     : remi_version_range,
     ]
     inputs.properties replaceProperties
     expand replaceProperties

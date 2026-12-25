@@ -32,20 +32,29 @@ public class ZMUMixinConfigPlugin implements IMixinConfigPlugin {
     private boolean hexcasting_xplat;
     private boolean hexcasting_emi_plugin;
 
+    private final Supplier<Boolean> isREMILoaded = Suppliers.memoize(
+            () -> getModLoaded("remi")
+    );
+    private boolean remi_tag_exclusions;
+
     private boolean discard_broken_pack;
     private boolean silence_invalid_resource_name_logs;
+    private boolean lava_sea_level;
 
     @Override
     public void onLoad(String mixinPackage) {
         // Client
         this.hexcasting_xplat = readBoolean(ModConfig.Type.CLIENT, "mixin.compat.hexcasting.hexcasting_xplat", MIXIN_HEXCASTING_XPLAT_DEFAULT);
-        this.hexcasting_emi_plugin = readBoolean(ModConfig.Type.CLIENT, "mixin.compat.hexcasting.hexcasting_emi_recipe_id", MIXIN_HEXCASTING_EMI_PLUGIN_DEFAULT);
+        this.hexcasting_emi_plugin = readBoolean(ModConfig.Type.CLIENT, "mixin.compat.hexcasting.hexcasting_emi_plugin", MIXIN_HEXCASTING_EMI_PLUGIN_DEFAULT);
+        this.remi_tag_exclusions = readBoolean(ModConfig.Type.CLIENT, "mixin.compat.remi.remi_tag_exclusions", MIXIN_REMI_TAG_EXCLUSIONS_DEFAULT);
 
         // Common
         this.paucal_contri = readBoolean(ModConfig.Type.COMMON, "mixin.compat.paucal.paucal_contri", MIXIN_PAUCAL_CONTRI_DEFAULT);
         this.discard_broken_pack = readBoolean(ModConfig.Type.COMMON, "mixin.vanilla.discard_broken_pack", MIXIN_DISCARD_BROKEN_PACK_DEFAULT);
         this.silence_invalid_resource_name_logs = readBoolean(ModConfig.Type.COMMON,
                 "mixin.vanilla.silence_invalid_resource_name_logs", MIXIN_SILENCE_INVALID_RESOURCE_NAME_LOGS_DEFAULT);
+        this.lava_sea_level = readBoolean(ModConfig.Type.COMMON,
+                "mixin.vanilla.lava_sea_level", MIXIN_LAVA_SEA_LEVEL_DEFAULT);
     }
 
     @Override
@@ -59,10 +68,14 @@ public class ZMUMixinConfigPlugin implements IMixinConfigPlugin {
             case "com.lootdust.zmu.mixin.compat.paucal.PaucalContributorsManifestMixin" -> isPaucalLoaded.get() && paucal_contri;
             case "com.lootdust.zmu.mixin.compat.hexcasting.HexcastingIClientXplatAbstractionsMixin" -> isHexcastingLoaded.get() && hexcasting_xplat;
             case "com.lootdust.zmu.mixin.compat.hexcasting.HexcastingHexEMIPluginMixin" -> isHexcastingLoaded.get() && hexcasting_emi_plugin;
+            case "com.lootdust.zmu.mixin.compat.remi.REMIStackGroupManagerMixin",
+                 "com.lootdust.zmu.mixin.compat.remi.REMIEmiStackGroupAccessor" -> isREMILoaded.get() && remi_tag_exclusions;
             case "com.lootdust.zmu.mixin.vanilla.VanillaAbstractPackResourcesMixin",
                  "com.lootdust.zmu.mixin.vanilla.VanillaPackMixin",
                  "com.lootdust.zmu.mixin.neoforge.NeoResourcePackLoaderMixin" -> discard_broken_pack;
             case "com.lootdust.zmu.mixin.vanilla.VanillaPathPackResourcesMixin" -> silence_invalid_resource_name_logs;
+            case "com.lootdust.zmu.mixin.vanilla.NoiseGeneratorSettingsMixin",
+                 "com.lootdust.zmu.mixin.vanilla.NoiseBasedChunkGeneratorMixin" -> lava_sea_level;
             default -> true;
         };
     }

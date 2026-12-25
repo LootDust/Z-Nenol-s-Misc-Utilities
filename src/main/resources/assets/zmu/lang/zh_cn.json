@@ -1,0 +1,40 @@
+{
+  "zmu.configuration.title": "泽内诺尔的乱乱工具箱",
+
+  "zmu.configuration.section.zmu.common.toml": "通用配置",
+  "zmu.configuration.section.zmu.common.toml.title": "通用配置",
+  "zmu.configuration.section.zmu.client.toml": "客户端配置",
+  "zmu.configuration.section.zmu.client.toml.title": "客户端配置",
+
+  "zmu.configuration.mixin": "Mixin",
+  "zmu.configuration.mixin.compat": "兼容性",
+  "zmu.configuration.mixin.compat.paucal": "Paucal",
+  "zmu.configuration.mixin.compat.hexcasting": "Hex Casting",
+  "zmu.configuration.mixin.compat.remi": "REMI",
+  "zmu.configuration.mixin.vanilla": "原版",
+
+  "zmu.configuration.mixin.compat.paucal.paucal_contri": "关闭 Paucal 贡献者检查",
+  "zmu.configuration.mixin.compat.paucal.paucal_contri.tooltip": "让 Paucal 的 ContributorsManifest.fetch 返回空表，跳过贡献者查询。仅在安装 Paucal 时生效，需重启游戏。",
+
+  "zmu.configuration.mixin.vanilla.discard_broken_pack": "丢弃损坏的模组资源包",
+  "zmu.configuration.mixin.vanilla.discard_broken_pack.tooltip": "用调用方即将使用的反序列化器校验模组 pack.mcmeta，失败则丢弃整个资源包；同时修复 NeoForge 21.1.267 的损坏资源警告键名。需重启游戏。",
+
+  "zmu.configuration.mixin.vanilla.silence_invalid_resource_name_logs": "静音无效资源名日志",
+  "zmu.configuration.mixin.vanilla.silence_invalid_resource_name_logs.tooltip": "隐藏原版对非法资源路径的 ERROR / logAndPauseIfInIde，以及对非法命名空间目录的 WARN；非法条目仍会被忽略。需重启游戏。",
+
+  "zmu.configuration.mixin.vanilla.lava_sea_level": "启用 lava_sea_level 字段",
+  "zmu.configuration.mixin.vanilla.lava_sea_level.tooltip": "允许 worldgen/noise_settings JSON 使用可选整数 lava_sea_level。原版写死 -54；省略该字段时仍为 -54。需重启游戏。",
+
+  "zmu.configuration.mixin.compat.hexcasting.hexcasting_xplat": "强制 Hex Casting 使用 Forge 客户端平台",
+  "zmu.configuration.mixin.compat.hexcasting.hexcasting_xplat.tooltip": "强制 Hex Casting 的 IClientXplatAbstractions.find() 返回 ForgeClientXplatImpl。仅在安装 Hex Casting 时生效，需重启游戏。",
+
+  "zmu.configuration.mixin.compat.hexcasting.hexcasting_emi_plugin": "Hex Casting brainsweepee 使用稳定 EMI id",
+  "zmu.configuration.mixin.compat.hexcasting.hexcasting_emi_plugin.tooltip": "让 brainsweepee 的 EMI 堆叠使用 getSomeKindOfReasonableIDForEmi() 返回的稳定 id 而非本地化名称，避免非英语语言下的 ResourceLocation 崩溃。需要 Hex Casting 与 EMI，需重启游戏。",
+
+  "zmu.configuration.mixin.compat.remi.remi_tag_exclusions": "让 REMI 标签堆叠组支持 exclusions",
+  "zmu.configuration.mixin.compat.remi.remi_tag_exclusions.tooltip": "让 REMI 的 remi:tag 与 emixx:tag 堆叠组支持 exclusions 字段。仅在安装 REMI 时生效，需重启游戏。",
+
+  "zmu.configuration.worldgen": "世界生成",
+  "zmu.configuration.worldgen.rock_band": "启用 zmu:rock_band 雕刻器",
+  "zmu.configuration.worldgen.rock_band.tooltip": "启用 zmu:rock_band 雕刻器类型。只有数据包定义了该类型的 configured_carver 并用 neoforge:add_carvers 挂到群系时才会运行。需重启游戏。"
+}

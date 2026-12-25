@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import com.lootdust.zmu.worldgen.ZMUWorldgen;
 import net.neoforged.fml.common.Mod;
 
 @Mod(ZMUMod.MOD_ID)
@@ -17,5 +18,6 @@ public class ZMUMod {
 
     public ZMUMod(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.COMMON, ZMUConfig.COMMON.SPEC);
+        ZMUWorldgen.register(modEventBus);
     }
 }
